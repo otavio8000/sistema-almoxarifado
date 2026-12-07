@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <span class="usuario">
+      <span id="nomeUsuario"></span>
+      <button id="btnSair" class="secundario">Sair</button>
+    </span>
+  </header>
+
+  <main class="conteudo">
+    <h1>Painel</h1>
+
+    <div class="contadores">
+      <div><strong id="qtdAbertas">-</strong><span>Abertas</span></div>
+      <div><strong id="qtdFinalizadas">-</strong><span>Finalizadas</span></div>
+      <div><strong id="qtdCanceladas">-</strong><span>Canceladas</span></div>
+    </div>
+
+    <nav class="menu-painel">
+      <a class="botao" href="/nova-retirada">Nova retirada</a>
+      <a class="botao claro" href="/retiradas">Todas as retiradas</a>
+    </nav>
+
+    <p class="cadastros-linha so-admin" hidden>
+      Cadastros:
+      <a href="/cadastros/equipes">equipes</a>
+      <a href="/cadastros/materiais">materiais</a>
+      <a href="/cadastros/usuarios">usuários</a>
+    </p>
+
+    <h2>Retiradas abertas</h2>
+    <p id="vazio" hidden>Nenhuma retirada aberta no momento.</p>
+    <div class="rolagem">
+      <table>
+        <thead>
+          <tr><th>Nº</th><th>Data</th><th>Equipe</th><th>Ocorrência</th><th>PEP</th><th>Reserva</th></tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/painel.js"></script>
+</body>
+</html>

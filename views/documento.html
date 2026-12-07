@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documento de retirada</title>
+  <link rel="stylesheet" href="/documento.css">
+</head>
+<body>
+  <div class="barra">
+    <a id="voltar" href="/painel">← Voltar</a>
+    <span>
+      <a id="linkExcel" class="botao-barra" href="#">Baixar em Excel</a>
+      <button type="button" id="btnImprimir">Imprimir / Salvar como PDF</button>
+    </span>
+  </div>
+  <p id="aviso" class="aviso"></p>
+
+  <article class="folha">
+    <header class="cabecalho">
+      <div class="logo">Logo da Equatorial Energia</div>
+      <div class="titulo">
+        <h1>Documento de Retirada e Devolução de Materiais</h1>
+        <p>Nº <strong data-c="numeroDocumento"></strong></p>
+      </div>
+      <div class="logo">Logo da Setup Logística Sul</div>
+    </header>
+
+    <p id="selo" class="selo" hidden></p>
+
+    <table class="ficha">
+      <tr>
+        <th>Contratada</th><td>OMP SUL</td>
+        <th>Processamento da reserva</th><td data-c="processamentoReserva"></td>
+      </tr>
+      <tr>
+        <th>Município</th><td data-c="municipio"></td>
+        <th>Localidade / povoado</th><td data-c="localidade"></td>
+      </tr>
+      <tr>
+        <th>Área / setor</th><td data-c="areaSetor"></td>
+        <th>Saque planejado</th><td data-c="saquePlanejado"></td>
+      </tr>
+      <tr>
+        <th>Depósito / equipe de campo</th><td data-c="equipe"></td>
+        <th>Placa do veículo</th><td data-c="placaVeiculo"></td>
+      </tr>
+      <tr>
+        <th>Requisição</th><td data-c="requisicao"></td>
+        <th>Data da requisição</th><td data-c="dataRequisicao"></td>
+      </tr>
+      <tr>
+        <th>Solicitado por</th><td data-c="solicitadoPor"></td>
+        <th>Autorizado por</th><td data-c="autorizadoPor"></td>
+      </tr>
+      <tr>
+        <th>Ocorrência (NR)</th><td data-c="ocorrencia"></td>
+        <th>Número do componente</th><td data-c="numeroComponente"></td>
+      </tr>
+      <tr>
+        <th>PEP da obra</th><td data-c="pep"></td>
+        <th>Data da devolução</th><td data-c="dataDevolucao"></td>
+      </tr>
+    </table>
+
+    <table class="itens">
+      <thead>
+        <tr>
+          <th>Reserva</th>
+          <th>Código</th>
+          <th>Texto breve do material</th>
+          <th>UN</th>
+          <th>Solicitada</th>
+          <th>Expedida</th>
+          <th>Baixada</th>
+          <th>Devolvida</th>
+          <th>Nº de série</th>
+          <th>Grupo Equatorial</th>
+          <th>Nº da placa</th>
+          <th>Doc. SAP saque</th>
+          <th>Doc. SAP devolução</th>
+        </tr>
+      </thead>
+      <tbody id="corpoItens"></tbody>
+    </table>
+
+    <p><strong>Observação:</strong> <span data-c="observacao"></span></p>
+
+    <section class="termo">
+      <h2>Termo de responsabilidade</h2>
+      <p>A sobra entre a quantidade expedida e a quantidade aplicada deve ser devolvida ao almoxarifado. Caso contrário, será descontado o valor dos materiais, acrescido de multa de 20%.</p>
+      <p>Recebedor: <strong data-c="nomeRecebedor"></strong> &nbsp;&nbsp; Data: <strong data-c="dataRecebimento"></strong></p>
+      <p>Declaro estar de acordo com o termo acima.</p>
+      <p>Doc. SAP de transferência: <strong data-c="docSapTransferencia"></strong></p>
+    </section>
+
+    <section class="assinaturas">
+      <div class="assinatura">
+        <div class="linha"></div>
+        <p><strong>Recebedor</strong></p>
+        <p>Nome: <span data-c="nomeRecebedor"></span></p>
+        <p>MAT: <span data-c="matriculaRecebedor"></span></p>
+      </div>
+      <div class="assinatura">
+        <div class="linha"></div>
+        <p><strong>Entregador</strong></p>
+        <p>Nome: <span data-c="nomeEntregador"></span></p>
+        <p>MAT: <span data-c="matriculaEntregador"></span></p>
+      </div>
+      <div class="assinatura">
+        <div class="linha"></div>
+        <p><strong>Separador</strong></p>
+        <p>Nome: <span data-c="nomeSeparador"></span></p>
+        <p>MAT: <span data-c="matriculaSeparador"></span></p>
+      </div>
+    </section>
+  </article>
+
+  <script src="/documento.js"></script>
+</body>
+</html>

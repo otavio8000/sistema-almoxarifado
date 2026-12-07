@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de equipes - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <a class="link-topo" href="/painel">← Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo">
+    <h1>Cadastro de equipes</h1>
+
+    <form id="formEquipe" class="bloco">
+      <h2 id="tituloForm">Nova equipe</h2>
+      <div class="grade">
+        <label>Nome da equipe *
+          <input id="nome" type="text" maxlength="100" required>
+        </label>
+        <label>Encarregado *
+          <input id="encarregado" type="text" maxlength="120" required>
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="submit">Salvar</button>
+        <button type="button" id="btnCancelarEdicao" class="claro" hidden>Cancelar edição</button>
+      </div>
+    </form>
+
+    <div class="rolagem">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Encarregado</th><th>Situação</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="/comum.js"></script>
+  <script src="/cadastro-equipes.js"></script>
+</body>
+</html>

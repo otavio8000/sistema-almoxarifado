@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retirada - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <a class="link-topo" href="/painel">← Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo">
+    <h1 id="titulo">Retirada</h1>
+    <a class="botao" id="linkDocumento" href="#">Ver documento para impressão</a>
+    <p id="aviso" class="erro" role="alert"></p>
+
+    <section class="bloco">
+      <h2>Dados da retirada</h2>
+      <div class="grade" id="resumo"></div>
+    </section>
+
+    <section class="bloco">
+      <h2>Link do Drive</h2>
+      <div class="linha-link">
+        <input id="linkDrive" type="url" placeholder="https://drive.google.com/...">
+        <button type="button" id="btnLink">Salvar link</button>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2>Documento SAP de transferência</h2>
+      <div class="linha-link">
+        <input id="docSapTransferencia" type="text" maxlength="30" placeholder="Número do documento">
+        <button type="button" id="btnDocSap">Salvar</button>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2>Itens</h2>
+      <div id="itens"></div>
+    </section>
+
+    <section class="bloco" id="acoes" hidden>
+      <h2>Encerrar retirada</h2>
+      <div class="acoes">
+        <button type="button" id="btnFinalizar">Finalizar retirada</button>
+        <button type="button" id="btnCancelar" class="perigo">Cancelar retirada</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="/retirada.js"></script>
+</body>
+
+</html>

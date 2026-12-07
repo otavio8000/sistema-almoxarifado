@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de usuários - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <a class="link-topo" href="/painel">← Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo">
+    <h1>Cadastro de usuários</h1>
+
+    <form id="formUsuario" class="bloco">
+      <h2 id="tituloForm">Novo usuário</h2>
+      <div class="grade">
+        <label>Nome *
+          <input id="nome" type="text" maxlength="120" required>
+        </label>
+        <label>E-mail *
+          <input id="email" type="email" maxlength="150" required autocomplete="off">
+        </label>
+        <label>Perfil *
+          <select id="perfil">
+            <option value="almoxarife">Almoxarife</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </label>
+        <label id="rotuloSenha">Senha * (mínimo 6 caracteres)
+          <input id="senha" type="password" minlength="6" maxlength="72" required autocomplete="new-password">
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="submit">Salvar</button>
+        <button type="button" id="btnCancelarEdicao" class="claro" hidden>Cancelar edição</button>
+      </div>
+    </form>
+
+    <form id="formSenha" class="bloco" hidden>
+      <h2 id="tituloSenha">Nova senha</h2>
+      <div class="grade">
+        <label>Nova senha * (mínimo 6 caracteres)
+          <input id="senhaNova" type="password" minlength="6" maxlength="72" required autocomplete="new-password">
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="submit">Salvar senha</button>
+        <button type="button" id="btnCancelarSenha" class="claro">Cancelar</button>
+      </div>
+    </form>
+
+    <div class="rolagem">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Situação</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="/comum.js"></script>
+  <script src="/cadastro-usuarios.js"></script>
+</body>
+</html>

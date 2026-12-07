@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de materiais - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <a class="link-topo" href="/painel">← Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo larga">
+    <h1>Cadastro de materiais</h1>
+
+    <form id="formMaterial" class="bloco">
+      <h2 id="tituloForm">Novo material</h2>
+      <div class="grade">
+        <label>Código *
+          <input id="codigo" type="text" maxlength="30" required>
+        </label>
+        <label>Texto breve do material *
+          <input id="nome" type="text" maxlength="200" required>
+        </label>
+        <label>Unidade *
+          <input id="unidade" type="text" maxlength="10" value="UN" required>
+        </label>
+        <label>Identificação exigida
+          <select id="tipo">
+            <option value="nenhuma">Nenhuma</option>
+            <option value="serie">Número de série (transformador, regulador, medidor)</option>
+            <option value="placa">Número da placa (placa de identificação)</option>
+          </select>
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="submit">Salvar</button>
+        <button type="button" id="btnCancelarEdicao" class="claro" hidden>Cancelar edição</button>
+      </div>
+    </form>
+
+    <label>Buscar por código ou nome
+      <input id="busca" type="text" placeholder="Digite para filtrar a lista">
+    </label>
+    <p id="contagem" class="contagem"></p>
+
+    <div class="rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th><th>Material</th><th>UN</th><th>Identificação</th>
+            <th>Situação</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="/comum.js"></script>
+  <script src="/cadastro-materiais.js"></script>
+</body>
+</html>

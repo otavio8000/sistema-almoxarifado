@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body class="centro">
+  <main class="cartao">
+    <div class="cartao-topo">
+      <span class="selo">CR</span>
+      <div>
+        <h1>Controle de Retirada</h1>
+        <p>Almoxarifado</p>
+      </div>
+    </div>
+    <form id="formLogin" class="cartao-corpo">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required autocomplete="username">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" required autocomplete="current-password">
+      <p id="erro" class="erro" role="alert"></p>
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

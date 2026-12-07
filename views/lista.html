@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retiradas - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <a class="link-topo" href="/painel">← Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo larga">
+    <h1>Retiradas</h1>
+
+    <form id="formFiltros" class="bloco">
+      <h2>Filtros</h2>
+      <div class="grade">
+        <label>Data de <input id="fDe" type="date"></label>
+        <label>Data até <input id="fAte" type="date"></label>
+        <label>Equipe <select id="fEquipe"></select></label>
+        <label>Status
+          <select id="fStatus">
+            <option value="">Todos</option>
+            <option value="aberta">Aberta</option>
+            <option value="finalizada">Finalizada</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </label>
+        <label>Material <select id="fMaterial"></select></label>
+        <label>PEP <input id="fPep" type="text"></label>
+        <label>Reserva <input id="fReserva" type="text"></label>
+        <label>Ocorrência <input id="fOcorrencia" type="text"></label>
+      </div>
+      <div class="acoes">
+        <button type="submit">Filtrar</button>
+        <button type="button" id="btnLimpar" class="claro">Limpar filtros</button>
+        <button type="button" id="btnExcel" class="claro">Exportar para Excel</button>
+      </div>
+    </form>
+
+    <p id="aviso" class="erro" role="alert"></p>
+    <p id="contagem" class="contagem"></p>
+
+    <div class="rolagem">
+      <table>
+        <thead>
+          <tr>
+            <th>Nº</th><th>Data</th><th>Equipe</th><th>Ocorrência</th><th>PEP</th>
+            <th>Reserva</th><th>Status</th><th>Almoxarife</th><th>Drive</th>
+          </tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/lista.js"></script>
+</body>
+</html>

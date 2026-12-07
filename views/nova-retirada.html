@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova retirada - Controle de Retirada de Materiais</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <strong>Controle de Retirada</strong>
+    <a class="link-topo" href="/painel">← Voltar ao painel</a>
+  </header>
+
+  <main class="conteudo">
+    <h1>Nova retirada</h1>
+    <form id="formRetirada">
+
+      <section class="bloco">
+        <h2>Cabeçalho do documento</h2>
+        <div class="grade" id="campos">
+          <label>Equipe *
+            <select id="equipe" required></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <h2>Itens</h2>
+        <div id="itens"></div>
+        <button type="button" id="btnAddItem" class="claro">+ Adicionar item</button>
+      </section>
+
+      <p id="erro" class="erro" role="alert"></p>
+      <p id="sucesso" class="sucesso"></p>
+      <button type="submit">Salvar retirada</button>
+    </form>
+  </main>
+
+  <script src="/nova-retirada.js"></script>
+</body>
+</html>
