@@ -4,6 +4,7 @@ Sistema web que substitui o documento de retirada em papel e a planilha online u
 
 ## Acesso ao Projeto
 * **Site publicado:** não publicado. O sistema roda localmente em `http://localhost:3000` (veja a seção de instalação).
+* **Capturas de tela:** na seção [Capturas de tela](#capturas-de-tela), para quem não puder instalar o sistema.
 
 ## Páginas do Site
 * **Login (`public/login.html`):** entrada no sistema com e-mail e senha.
@@ -29,9 +30,12 @@ sistema-almoxarifado/
 ├── exportador-excel.js     # Geração das planilhas em Excel
 ├── db.js                   # Conexão com o MySQL
 ├── criar-usuario.js        # Cria usuários pelo terminal
+├── banco.sql               # Script que cria o banco, as tabelas e os dados de teste
 ├── package.json            # Dependências do projeto
-├── .env                    # Senha do banco e segredo da sessão (não vai para o GitHub)
+├── .env.example            # Modelo do arquivo .env
+├── .gitignore              # Arquivos que não vão para o GitHub
 ├── README.md               # Documentação do projeto
+├── docs/                   # Capturas de tela
 ├── views/                  # Páginas que exigem login
 │   ├── painel.html
 │   ├── nova-retirada.html
@@ -53,15 +57,16 @@ sistema-almoxarifado/
 
 **Pré-requisitos:** Node.js 18 ou superior, MySQL 8.0.16 ou superior (com o MySQL Workbench) e Git.
 
-1. **Clonar o repositório e instalar as dependências**
+1. **Baixar o projeto e instalar as dependências**
    ```
+   git clone https://github.com/otavio8000/sistema-almoxarifado.git
    cd sistema-almoxarifado
    npm install
    ```
 
-2. **Criar o banco de dados:** no MySQL Workbench, abra o arquivo `banco.sql` e execute tudo. Ele cria o banco `controle_retirada`, as tabelas, os gatilhos, as visões e alguns dados de teste.
+2. **Criar o banco de dados:** no MySQL Workbench, abra o arquivo `banco.sql` (menu *File > Open SQL Script*) e execute tudo com o botão do raio. Ele cria o banco `controle_retirada`, as tabelas, os gatilhos, as visões e alguns dados de teste.
 
-3. **Criar o arquivo `.env`** na raiz do projeto:
+3. **Criar o arquivo `.env`:** copie o arquivo `.env.example` para `.env` e troque a senha do MySQL pela sua:
    ```
    DB_HOST=localhost
    DB_USER=root
@@ -70,22 +75,34 @@ sistema-almoxarifado/
    SESSION_SECRET=um-texto-longo-e-dificil-de-adivinhar
    ```
 
-4. **Criar o primeiro usuário administrador**
+4. **Criar o usuário de demonstração (administrador)**
    ```
-   node criar-usuario.js "Seu Nome" seuemail@exemplo.com suasenha administrador
+   node criar-usuario.js "Professor" professor@exemplo.com professor123 administrador
    ```
+   Os usuários que vêm no `banco.sql` são só de teste e não conseguem entrar. Use o que foi criado neste passo.
 
 5. **Iniciar o servidor**
    ```
    node server.js
    ```
 
-6. Abrir `http://localhost:3000` no navegador e entrar com o e-mail e a senha criados.
+6. Abrir `http://localhost:3000` no navegador e entrar com o e-mail `professor@exemplo.com` e a senha `professor123`.
+
+### Problemas comuns
+* **`Unknown database 'controle_retirada'`:** o passo 2 não foi executado. Rode o `banco.sql` no Workbench.
+* **`Access denied for user`:** a senha do MySQL no `.env` está errada.
+* **"E-mail ou senha incorretos" mesmo com os dados certos:** o usuário do passo 4 ainda não existe. Rodar o `banco.sql` de novo apaga o banco, então é preciso repetir o passo 4.
 
 ## Perfis de Usuário
 * **Almoxarife:** registra retiradas e devoluções, gera o documento, informa o link do Drive e consulta o histórico.
 * **Administrador:** tudo o que o almoxarife faz, mais o cadastro de equipes, materiais e usuários.
 
+## Capturas de tela
+![Login](docs/login.png)
+![Painel](docs/painel.png)
+![Nova retirada](docs/nova-retirada.png)
+![Documento de retirada](docs/documento.png)
+
 ## Equipe / Autores
-* **Otávio** 
-* **Breno** 
+* **Otávio**
+* **Breno**
